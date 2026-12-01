@@ -155,12 +155,15 @@ object HighScoreRule : ProductionRule(
 object ProgressRule : ProductionRule(
     id = "R6",
     name = "Позитивна динаміка",
-    condition = "результат зріс порівняно з попередньою спробою на ≥ 20 п. п.",
+    condition = "результат зріс порівняно з попередньою спробою на ≥ 20 п. п. І результат ≥ 60%",
     action = "відзначити прогрес користувача",
     priority = 20,
     group = RuleGroup.SUPPLEMENTARY,
 ) {
-    override fun matches(f: TopicFacts, c: RuleConfig) = (f.delta ?: 0) >= c.trendDelta
+    // Зростання відзначаємо лише тоді, коли досягнуто хоча б середнього рівня,
+    // інакше «похвала» суперечила б рекомендаціям R1/R2
+    override fun matches(f: TopicFacts, c: RuleConfig) =
+        (f.delta ?: 0) >= c.trendDelta && f.lastScore >= c.lowThreshold
 
     override fun conclude(f: TopicFacts, c: RuleConfig) = recommendation(
         f = f,

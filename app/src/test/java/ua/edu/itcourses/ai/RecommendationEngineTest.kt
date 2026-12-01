@@ -67,6 +67,12 @@ class RecommendationEngineTest {
     }
 
     @Test
+    fun `improvement that is still low is not praised`() {
+        val types = run(topic1, 20, 40).map { it.type }
+        assertEquals(listOf(RecommendationType.REVIEW_MATERIAL), types)
+    }
+
+    @Test
     fun `big decline adds warning`() {
         val types = run(topic1, 100, 40).map { it.type }.toSet()
         assertEquals(setOf(RecommendationType.REVIEW_MATERIAL, RecommendationType.DECLINE), types)
